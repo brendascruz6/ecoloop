@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><title>EcoLoop - Acesso e Cadastro</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container": "#edefe9",
+          "on-primary-container": "#cbffc2",
+          "on-secondary-fixed": "#2e150b",
+          "tertiary-fixed-dim": "#ffb95f",
+          "outline-variant": "#bfcaba",
+          "surface-container-highest": "#e1e3dd",
+          "secondary-container": "#fdcdbc",
+          "surface-variant": "#e1e3dd",
+          "on-secondary-fixed-variant": "#603f33",
+          "error": "#ba1a1a",
+          "surface-container-high": "#e7e9e3",
+          "on-tertiary-container": "#ffeedf",
+          "inverse-primary": "#88d982",
+          "surface-bright": "#f8faf4",
+          "outline": "#707a6c",
+          "on-tertiary": "#ffffff",
+          "secondary": "#7a5649",
+          "secondary-fixed-dim": "#ebbcac",
+          "background": "#f8faf4",
+          "surface": "#f8faf4",
+          "on-secondary-container": "#795548",
+          "primary": "#0d631b",
+          "on-primary-fixed-variant": "#005312",
+          "on-tertiary-fixed": "#2a1700",
+          "on-error": "#ffffff",
+          "on-background": "#191c19",
+          "on-primary": "#ffffff",
+          "primary-fixed": "#a3f69c",
+          "primary-container": "#2e7d32",
+          "tertiary": "#794b00",
+          "surface-container-lowest": "#ffffff",
+          "surface-dim": "#d8dbd5",
+          "inverse-on-surface": "#eff1eb",
+          "on-surface": "#191c19",
+          "tertiary-container": "#9a6100",
+          "on-surface-variant": "#40493d",
+          "secondary-fixed": "#ffdbcf",
+          "on-primary-fixed": "#002204",
+          "on-error-container": "#93000a",
+          "inverse-surface": "#2e312d",
+          "error-container": "#ffdad6",
+          "on-secondary": "#ffffff",
+          "surface-container-low": "#f2f4ee",
+          "tertiary-fixed": "#ffddb8",
+          "surface-tint": "#1b6d24",
+          "on-tertiary-fixed-variant": "#653e00",
+          "primary-fixed-dim": "#88d982"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2rem",
+          "space-lg": "1.5rem",
+          "gutter": "1rem",
+          "gutter-sm": "0.75rem",
+          "space-sm": "0.5rem",
+          "margin-tablet": "1.5rem",
+          "margin": "1rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "display-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "title-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "12px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-mobile": [
+            "32px",
+            {
+              "lineHeight": "38px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "title-md": [
+            "16px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "34px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-lg": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ]
+        }
+      },
+    },
+  }
+  </script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between"><header class="w-full px-margin-tablet py-space-lg flex justify-center"><a class="flex items-center gap-space-sm" href="login.html"><div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(46,125,50,0.2)]"><span class="material-symbols-outlined text-[24px]">eco</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-primary font-bold">EcoLoop</span></a></header><main class="w-full flex-1 flex items-center justify-center px-margin-tablet py-space-lg"><div class="flex flex-col w-full">
+<div class="relative w-full max-w-5xl mx-auto">
+<!-- Atmospheric Ambient Glows -->
+<div class="absolute -top-16 -left-16 w-80 h-80 bg-primary-fixed/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-1/3 -right-20 w-96 h-96 bg-tertiary-fixed/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute -bottom-16 left-1/4 w-72 h-72 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- Main Stepper Card -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden p-6 sm:p-10 transition-all duration-300">
+<!-- Top Bar: Navigation & XP Reward Badge -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<a class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+<span>Voltar ao login</span>
+</a>
+<!-- XP Incentive Badge -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed shadow-sm animate-pulse">
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-md text-label-md font-bold tracking-wide">+50 XP de Bônus Inicial</span>
+</div>
+</div>
+<!-- Stepper Progress Header -->
+<div class="space-y-2 mb-8">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="uppercase tracking-wider font-semibold text-primary">Passo 1 de 2: Dados Pessoais &amp; Residência</span>
+<span class="font-bold">50% concluído</span>
+</div>
+<!-- Progress Bar Track -->
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full w-1/2 transition-all duration-500"></div>
+</div>
+</div>
+<!-- Hero Header Text within Card -->
+<div class="mb-10 max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-extrabold mb-2">
+          Crie sua conta EcoLoop
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Junte-se à sua família ou condomínio e transforme pequenos hábitos em recompensas reais e impacto sustentável.
+        </p>
+</div>
+<!-- Form Content: 2-Column Responsive Layout -->
+<form id="formCadastro" class="space-y-8" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+<!-- Column 1: Dados Pessoais -->
+<div class="flex flex-col gap-5">
+<div class="flex items-center gap-2 text-primary font-title-md text-title-md pb-1">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<h2 class="font-bold">Identificação</h2>
+</div>
+<!-- Nome Completo -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="full-name">
+                Nome completo <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline pointer-events-none">person</span>
+<input type="text" id="nome" class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body" required>
+</div>
+</div>
+<!-- Família -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="nome-familia">
+                Nome da família
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline pointer-events-none">diversity_3</span>
+<input type="text" id="nome-familia" class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body" placeholder="Ex.: Família Santos">
+</div>
+</div>
+<!-- E-mail -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="email">
+                E-mail <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline pointer-events-none">mail</span>
+<input type="email" id="email" class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body" required>
+</div>
+<!-- Grid: Nascimento e Telefone -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Data de Nascimento -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="birthdate">
+                  Nascimento <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline pointer-events-none">calendar_today</span>
+<input type="date" id="data_nascimento" class="w-full pl-10 pr-3 py-3 rounded-xl bg-surface-container-low text-on-surface font-body">
+</div>
+</div>
+<!-- Telefone / WhatsApp -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="phone">
+                  Telefone / WhatsApp <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline pointer-events-none">phone_iphone</span>
+<input type="tel" id="telefone" class="w-full pl-10 pr-3 py-3 rounded-xl bg-surface-container-low text-on-surface font-body" placeholder="(00) 00000-0000">
+</div>
+<p class="font-body-sm text-body-sm text-outline">Para notificações de metas e gincanas.</p>
+</div>
+</div>
+<!-- Mini Visual Engagement Metric -->
+<div class="mt-2 p-4 rounded-xl bg-surface-container-low flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-bold truncate">Comunidade Ativa</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">+14.200 membros reciclando em equipe neste mês.</p>
+</div>
+</div>
+</div>
+<!-- Column 2: Credenciais & Estrutura de Grupo -->
+<div class="flex flex-col gap-5">
+<div class="flex items-center gap-2 text-primary font-title-md text-title-md pb-1">
+<span class="material-symbols-outlined text-[20px]">shield_lock</span>
+<h2 class="font-bold">Segurança e Modalidade</h2>
+</div>
+<!-- Criar Senha -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="password">
+                Criar Senha <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline pointer-events-none">lock</span>
+<input class="w-full pl-11 pr-11 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-inner" id="password" oninput="updatePasswordStrength(this.value)" placeholder="Mínimo 8 caracteres" required="" type="password"/>
+<button class="absolute right-3.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface transition-colors" onclick="togglePasswordVisibility('password', this)" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<!-- Password Strength Meter -->
+<div class="pt-1.5 space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Força da credencial:</span>
+<span class="font-label-sm text-label-sm font-bold text-outline" id="strength-label">Digite a senha</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5 h-1.5 w-full">
+<div class="h-full rounded-full bg-surface-container-highest transition-colors" id="bar-1"></div>
+<div class="h-full rounded-full bg-surface-container-highest transition-colors" id="bar-2"></div>
+<div class="h-full rounded-full bg-surface-container-highest transition-colors" id="bar-3"></div>
+<div class="h-full rounded-full bg-surface-container-highest transition-colors" id="bar-4"></div>
+</div>
+</div>
+</div>
+<!-- Confirmar Senha -->
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="confirm-password">
+                Confirmar Senha <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-outline pointer-events-none">lock_clock</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline/70 focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-inner" id="confirm-password" placeholder="Repita sua senha" required="" type="password"/>
+</div>
+</div>
+<!-- Modalidade Grupo ou Residência (Radio Cards) -->
+<div class="space-y-2 pt-1">
+<label class="block font-label-md text-label-md text-on-surface-variant">
+                Como deseja participar? <span class="text-error">*</span>
+</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="group-selection">
+<!-- Option 1: Criar Novo Grupo (Default Active) -->
+<label class="relative cursor-pointer flex flex-col p-3.5 rounded-xl bg-surface-container-low transition-all duration-200 select-none shadow-sm" id="label-new-group">
+<input checked="" class="sr-only" name="group-type" onchange="handleGroupTypeChange('new')" type="radio" value="new"/>
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-primary text-[24px]">group_add</span>
+<span class="material-symbols-outlined text-primary text-[20px]" id="check-new-group" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-surface">Criar novo grupo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Cadastre sua família ou prédio como líder.</span>
+</label>
+<!-- Option 2: Código de Convite -->
+<label class="relative cursor-pointer flex flex-col p-3.5 rounded-xl bg-surface-container-low transition-all duration-200 select-none hover:bg-surface-container-high/60" id="label-invite-group">
+<input class="sr-only" name="group-type" onchange="handleGroupTypeChange('invite')" type="radio" value="invite"/>
+<div class="flex items-center justify-between mb-2">
+<span class="material-symbols-outlined text-outline text-[24px]">vpn_key</span>
+<span class="material-symbols-outlined text-outline/50 text-[20px]" id="check-invite-group">radio_button_unchecked</span>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-surface">Código de convite</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Entrar em um grupo existente com token.</span>
+</label>
+</div>
+<!-- Collapsible Token Input Field -->
+<div class="hidden pt-2 transition-all" id="invite-code-wrapper">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-tertiary">tag</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline uppercase tracking-wider focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-inner" id="invite-code" placeholder="Insira o código (ex: ECO-884)" type="text"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Terms and Conditions Checkbox -->
+<div class="pt-4 flex items-start gap-3">
+<div class="flex items-center h-6">
+<input class="w-5 h-5 rounded cursor-pointer accent-primary focus:ring-primary" id="terms" required="" type="checkbox"/>
+</div>
+<label class="font-body-sm text-body-sm text-on-surface-variant leading-snug cursor-pointer select-none" for="terms">
+            Li e concordo com os 
+            <a class="text-primary font-semibold underline hover:text-primary-container" href="#">Termos de Uso</a> 
+            e a 
+            <a class="text-primary font-semibold underline hover:text-primary-container" href="#">Política de Privacidade</a> 
+            do EcoLoop.
+          </label>
+</div>
+<!-- Primary CTA Button & Secondary Login Redirect -->
+<div class="pt-2 flex flex-col items-center gap-4">
+<button class="w-full py-4 px-8 rounded-full bg-primary-container text-on-primary font-title-md text-title-md font-bold shadow-lg hover:bg-primary active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer" type="submit">
+<span>Finalizar Cadastro e Começar (+50 XP)</span>
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<!-- Bottom Return Link -->
+<p class="font-body-md text-body-md text-on-surface-variant text-center">
+            Já possui uma conta? 
+            <a class="font-bold text-primary hover:text-primary-container transition-colors ml-1" href="login.html">
+              Acessar conta
+            </a>
+</p>
+</div>
+</form>
+</div>
+</div>
+<script>
+    function updatePasswordStrength(val) {
+      const bars = [
+        document.getElementById('bar-1'),
+        document.getElementById('bar-2'),
+        document.getElementById('bar-3'),
+        document.getElementById('bar-4')
+      ];
+      const label = document.getElementById('strength-label');
+
+      bars.forEach(b => {
+        b.className = 'h-full rounded-full bg-surface-container-highest transition-colors';
+      });
+
+      if (!val) {
+        label.innerText = 'Digite a senha';
+        label.className = 'font-label-sm text-label-sm font-bold text-outline';
+        return;
+      }
+
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (score === 1) {
+        label.innerText = 'Fraca';
+        label.className = 'font-label-sm text-label-sm font-bold text-error';
+        bars[0].className = 'h-full rounded-full bg-error transition-colors';
+      } else if (score === 2) {
+        label.innerText = 'Média';
+        label.className = 'font-label-sm text-label-sm font-bold text-tertiary';
+        bars[0].className = 'h-full rounded-full bg-tertiary-fixed-dim transition-colors';
+        bars[1].className = 'h-full rounded-full bg-tertiary-fixed-dim transition-colors';
+      } else if (score === 3) {
+        label.innerText = 'Boa';
+        label.className = 'font-label-sm text-label-sm font-bold text-primary-container';
+        bars[0].className = 'h-full rounded-full bg-primary-container transition-colors';
+        bars[1].className = 'h-full rounded-full bg-primary-container transition-colors';
+        bars[2].className = 'h-full rounded-full bg-primary-container transition-colors';
+      } else if (score >= 4) {
+        label.innerText = 'Excelente';
+        label.className = 'font-label-sm text-label-sm font-bold text-primary';
+        bars.forEach(b => b.className = 'h-full rounded-full bg-primary transition-colors');
+      }
+    }
+
+    function togglePasswordVisibility(fieldId, btn) {
+      const field = document.getElementById(fieldId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.innerText = 'visibility_off';
+      } else {
+        field.type = 'password';
+        icon.innerText = 'visibility';
+      }
+    }
+
+    function handleGroupTypeChange(type) {
+      const labelNew = document.getElementById('label-new-group');
+      const labelInvite = document.getElementById('label-invite-group');
+      const checkNew = document.getElementById('check-new-group');
+      const checkInvite = document.getElementById('check-invite-group');
+      const inviteWrapper = document.getElementById('invite-code-wrapper');
+
+      if (type === 'new') {
+        labelNew.classList.remove('hover:bg-surface-container-high/60');
+        labelNew.classList.add('bg-primary-container/10');
+        checkNew.innerText = 'check_circle';
+        checkNew.className = 'material-symbols-outlined text-primary text-[20px]';
+        checkNew.style.fontVariationSettings = "'FILL' 1";
+
+        labelInvite.classList.remove('bg-primary-container/10');
+        labelInvite.classList.add('hover:bg-surface-container-high/60');
+        checkInvite.innerText = 'radio_button_unchecked';
+        checkInvite.className = 'material-symbols-outlined text-outline/50 text-[20px]';
+        checkInvite.style.fontVariationSettings = "'FILL' 0";
+
+        inviteWrapper.classList.add('hidden');
+      } else {
+        labelInvite.classList.remove('hover:bg-surface-container-high/60');
+        labelInvite.classList.add('bg-primary-container/10');
+        checkInvite.innerText = 'check_circle';
+        checkInvite.className = 'material-symbols-outlined text-primary text-[20px]';
+        checkInvite.style.fontVariationSettings = "'FILL' 1";
+
+        labelNew.classList.remove('bg-primary-container/10');
+        labelNew.classList.add('hover:bg-surface-container-high/60');
+        checkNew.innerText = 'radio_button_unchecked';
+        checkNew.className = 'material-symbols-outlined text-outline/50 text-[20px]';
+        checkNew.style.fontVariationSettings = "'FILL' 0";
+
+        inviteWrapper.classList.remove('hidden');
+      }
+    }
+  </script>
+</div></main><footer class="w-full py-space-md text-center"><p class="font-body-sm text-body-sm text-outline">© 2025 EcoLoop • Compromisso e Impacto com a Terra</p></footer>
+<script src="script.js"></script>
+</body></html>
