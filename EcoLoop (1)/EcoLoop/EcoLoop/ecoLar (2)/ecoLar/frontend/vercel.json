@@ -1,5 +1,5 @@
 {
-  "$schema": "https://openapi.vercel.com/vercel.json",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "cleanUrls": false,
   "installCommand": "npm install",
@@ -7,7 +7,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!api/|socket\\.io/).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
