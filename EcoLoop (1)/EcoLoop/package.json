@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "mqtt": "^5.16.1",
+    "socket.io": "^4.8.4"
+  }
+}
