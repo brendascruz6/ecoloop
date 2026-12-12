@@ -330,6 +330,93 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const botoesGoogle = document.querySelectorAll('[data-google-auth="true"]');
+  if (botoesGoogle.length) {
+    let googleClientIdCache = null;
+
+    const carregarScriptGoogle = () => new Promise((resolve, reject) => {
+      if (window.google?.accounts?.oauth2) return resolve();
+      const existente = document.querySelector('script[data-google-gsi="true"]');
+      if (existente) {
+        existente.addEventListener('load', () => resolve(), { once: true });
+        existente.addEventListener('error', () => reject(new Error('Falha ao carregar Google Sign-In.')), { once: true });
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.setAttribute('data-google-gsi', 'true');
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('Não foi possível carregar o serviço do Google.'));
+      document.head.appendChild(script);
+    });
+
+    const autenticarComGoogleNoServidor = async (payload) => {
+      const resposta = await fetch('/api/usuarios/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const resultado = await resposta.json().catch(() => null);
+      if (!resposta.ok || !resultado?.token) {
+        throw new Error(resultado?.erro || 'Não foi possível autenticar com o Google.');
+      }
+      localStorage.setItem('token', resultado.token);
+      if (resultado.usuario) {
+        localStorage.setItem('user', JSON.stringify(resultado.usuario));
+      }
+      window.location.href = 'dashboard.html';
+    };
+
+    const iniciarLoginGoogle = async (botao) => {
+      if (botao.disabled) return;
+      const textoOriginal = botao.innerHTML;
+      botao.disabled = true;
+      try {
+        if (googleClientIdCache === null) {
+          const configResp = await fetch('/api/usuarios/google-config');
+          const config = await configResp.json().catch(() => ({}));
+          googleClientIdCache = config?.clientId || '';
+        }
+
+        if (!googleClientIdCache) {
+          alert('Para entrar com Google, configure GOOGLE_CLIENT_ID no arquivo .env do backend.');
+          return;
+        }
+
+        await carregarScriptGoogle();
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: googleClientIdCache,
+          scope: 'openid email profile',
+          callback: async (tokenResponse) => {
+            if (tokenResponse?.error || !tokenResponse?.access_token) {
+              alert('Autenticação com Google cancelada ou não autorizada.');
+              return;
+            }
+            try {
+              await autenticarComGoogleNoServidor({ accessToken: tokenResponse.access_token });
+            } catch (erro) {
+              alert(erro.message);
+            }
+          }
+        });
+        tokenClient.requestAccessToken({ prompt: 'select_account' });
+      } catch (erro) {
+        alert(erro.message || 'Erro ao iniciar login com Google.');
+      } finally {
+        botao.disabled = false;
+        botao.innerHTML = textoOriginal;
+      }
+    };
+
+    botoesGoogle.forEach((botao) => {
+      if (botao.dataset.googleBound === 'true') return;
+      botao.dataset.googleBound = 'true';
+      botao.addEventListener('click', () => iniciarLoginGoogle(botao));
+    });
+  }
+
   const formLogin = document.getElementById('formLogin');
   if (!formLogin) return;
 
@@ -337,6 +424,147 @@ document.addEventListener('DOMContentLoaded', () => {
   const campoSenhaLogin = document.getElementById('login-password');
   const botaoLogin = formLogin.querySelector('button[type="submit"]');
   let autenticando = false;
+
+  const btnEsqueciSenha = document.getElementById('forgot-password-btn');
+  const modalEsqueci = document.getElementById('forgot-password-modal');
+  const btnFecharEsqueci = document.getElementById('forgot-close-btn');
+  const formEsqueciEmail = document.getElementById('forgot-step-email');
+  const formEsqueciReset = document.getElementById('forgot-step-reset');
+  const feedbackEsqueci = document.getElementById('forgot-feedback');
+  const campoEsqueciEmail = document.getElementById('forgot-email');
+  const campoEsqueciCodigo = document.getElementById('forgot-code');
+  const campoNovaSenha = document.getElementById('forgot-new-password');
+  const campoConfirmarNovaSenha = document.getElementById('forgot-confirm-password');
+  const btnReenviarCodigo = document.getElementById('forgot-resend-btn');
+
+  if (btnEsqueciSenha && modalEsqueci && modalEsqueci.dataset.bound !== 'true') {
+    modalEsqueci.dataset.bound = 'true';
+    let emailRecuperacao = '';
+
+    const exibirFeedbackEsqueci = (mensagem, tipo = 'info') => {
+      if (!feedbackEsqueci) return;
+      feedbackEsqueci.className = tipo === 'erro'
+        ? 'rounded-xl p-3 font-body-sm text-body-sm bg-error-container text-on-error-container'
+        : 'rounded-xl p-3 font-body-sm text-body-sm bg-primary-fixed/40 text-on-primary-fixed';
+      feedbackEsqueci.textContent = mensagem;
+      feedbackEsqueci.classList.remove('hidden');
+    };
+
+    const abrirModalEsqueci = () => {
+      feedbackEsqueci?.classList.add('hidden');
+      formEsqueciEmail?.classList.remove('hidden');
+      formEsqueciReset?.classList.add('hidden');
+      formEsqueciReset?.classList.remove('flex');
+      const valorAtual = campoIdentificador?.value.trim() || '';
+      if (valorAtual.includes('@') && campoEsqueciEmail) {
+        campoEsqueciEmail.value = valorAtual;
+      }
+      modalEsqueci.classList.remove('hidden');
+    };
+
+    const fecharModalEsqueci = () => {
+      modalEsqueci.classList.add('hidden');
+    };
+
+    btnEsqueciSenha.addEventListener('click', abrirModalEsqueci);
+    btnFecharEsqueci?.addEventListener('click', fecharModalEsqueci);
+    modalEsqueci.addEventListener('click', (evento) => {
+      if (evento.target === modalEsqueci) fecharModalEsqueci();
+    });
+
+    btnReenviarCodigo?.addEventListener('click', () => {
+      formEsqueciReset?.classList.add('hidden');
+      formEsqueciReset?.classList.remove('flex');
+      formEsqueciEmail?.classList.remove('hidden');
+      feedbackEsqueci?.classList.add('hidden');
+    });
+
+    formEsqueciEmail?.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const email = campoEsqueciEmail?.value.trim() || '';
+      const btnSubmit = formEsqueciEmail.querySelector('button[type="submit"]');
+      if (btnSubmit) btnSubmit.disabled = true;
+
+      try {
+        const resposta = await fetch('/api/usuarios/esqueci-senha', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const resultado = await resposta.json().catch(() => ({}));
+        if (!resposta.ok) {
+          exibirFeedbackEsqueci(resultado.erro || 'Não foi possível solicitar o código.', 'erro');
+          return;
+        }
+
+        emailRecuperacao = email;
+        formEsqueciEmail.classList.add('hidden');
+        formEsqueciReset?.classList.remove('hidden');
+        formEsqueciReset?.classList.add('flex');
+
+        if (resultado.codigoRecuperacao) {
+          if (campoEsqueciCodigo) campoEsqueciCodigo.value = resultado.codigoRecuperacao;
+          exibirFeedbackEsqueci(`Código gerado (modo local): ${resultado.codigoRecuperacao}. Válido por 15 minutos.`);
+        } else {
+          exibirFeedbackEsqueci(resultado.mensagem || 'Código enviado! Verifique seu e-mail.');
+        }
+      } catch {
+        exibirFeedbackEsqueci('Erro de conexão ao solicitar recuperação de senha.', 'erro');
+      } finally {
+        if (btnSubmit) btnSubmit.disabled = false;
+      }
+    });
+
+    formEsqueciReset?.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const codigo = campoEsqueciCodigo?.value.trim() || '';
+      const novaSenha = campoNovaSenha?.value || '';
+      const confirmacao = campoConfirmarNovaSenha?.value || '';
+
+      if (novaSenha.length < 8) {
+        exibirFeedbackEsqueci('A nova senha precisa ter pelo menos 8 caracteres.', 'erro');
+        return;
+      }
+      if (novaSenha !== confirmacao) {
+        exibirFeedbackEsqueci('As senhas não conferem.', 'erro');
+        return;
+      }
+
+      const btnSubmit = formEsqueciReset.querySelector('button[type="submit"]');
+      if (btnSubmit) btnSubmit.disabled = true;
+
+      try {
+        const resposta = await fetch('/api/usuarios/redefinir-senha', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: emailRecuperacao || campoEsqueciEmail?.value.trim(),
+            codigo,
+            novaSenha
+          })
+        });
+        const resultado = await resposta.json().catch(() => ({}));
+        if (!resposta.ok) {
+          exibirFeedbackEsqueci(resultado.erro || 'Não foi possível redefinir a senha.', 'erro');
+          return;
+        }
+
+        if (campoIdentificador && emailRecuperacao) {
+          campoIdentificador.value = emailRecuperacao;
+        }
+        if (campoSenhaLogin) campoSenhaLogin.value = '';
+        exibirFeedbackEsqueci(resultado.mensagem || 'Senha redefinida com sucesso!');
+        setTimeout(() => {
+          fecharModalEsqueci();
+          formEsqueciReset.reset();
+        }, 1400);
+      } catch {
+        exibirFeedbackEsqueci('Erro de conexão ao redefinir a senha.', 'erro');
+      } finally {
+        if (btnSubmit) btnSubmit.disabled = false;
+      }
+    });
+  }
 
   formLogin.addEventListener('submit', async (event) => {
     event.preventDefault();

@@ -34,6 +34,18 @@ const Usuario = sequelize.define('Usuario', {
   nomeFamilia: {
     type: DataTypes.STRING,
     allowNull: true
+  },
+  googleId: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
+  resetTokenHash: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
+  resetTokenExpira: {
+    type: DataTypes.DATE,
+    allowNull: true
   }
 });
 

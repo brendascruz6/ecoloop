@@ -275,6 +275,24 @@ async function migrarPerfis() {
       allowNull: true
     });
   }
+  if (!colunas.googleId) {
+    await queryInterface.addColumn('Usuarios', 'googleId', {
+      type: require('sequelize').STRING,
+      allowNull: true
+    });
+  }
+  if (!colunas.resetTokenHash) {
+    await queryInterface.addColumn('Usuarios', 'resetTokenHash', {
+      type: require('sequelize').STRING,
+      allowNull: true
+    });
+  }
+  if (!colunas.resetTokenExpira) {
+    await queryInterface.addColumn('Usuarios', 'resetTokenExpira', {
+      type: require('sequelize').DATE,
+      allowNull: true
+    });
+  }
 
   const Usuario = require('./models/Usuario');
   const usuarios = await Usuario.findAll();

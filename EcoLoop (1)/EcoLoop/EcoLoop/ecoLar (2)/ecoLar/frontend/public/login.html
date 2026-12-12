@@ -323,9 +323,9 @@
 <label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="login-password">
                 Senha
               </label>
-<a class="font-label-md text-label-md text-primary font-bold hover:underline" href="login.html">
+<button id="forgot-password-btn" class="font-label-md text-label-md text-primary font-bold hover:underline cursor-pointer" type="button">
                 Esqueceu a senha?
-              </a>
+              </button>
 </div>
 <div class="relative flex items-center">
 <span class="material-symbols-outlined absolute left-space-md text-outline pointer-events-none text-[20px]">
@@ -357,7 +357,7 @@
 </div>
 <!-- Social Buttons -->
 <div class="grid grid-cols-2 gap-space-sm">
-<button class="flex items-center justify-center gap-space-sm py-space-sm px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-all active:scale-[0.98]" type="button">
+<button id="google-login-btn" data-google-auth="true" class="flex items-center justify-center gap-space-sm py-space-sm px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-all active:scale-[0.98] cursor-pointer" type="button">
 <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
@@ -366,7 +366,7 @@
 </svg>
 <span>Google</span>
 </button>
-<button class="flex items-center justify-center gap-space-sm py-space-sm px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-all active:scale-[0.98]" type="button">
+<button id="google-login-btn" data-google-auth="true" class="flex items-center justify-center gap-space-sm py-space-sm px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-all active:scale-[0.98] cursor-pointer" type="button">
 <svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.65-.8 1.1-1.91.98-3.03-1 .04-2.17.67-2.85 1.47-.59.69-1.12 1.82-.98 2.91 1.12.09 2.22-.55 2.85-1.35z"></path>
 </svg>
@@ -387,6 +387,53 @@
 </div>
 </div>
 </div>
+</div>
+</div>
+<!-- Modal Esqueci a Senha -->
+<div id="forgot-password-modal" class="hidden fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-3xl p-space-lg lg:p-space-xl shadow-2xl flex flex-col gap-space-md relative">
+<button id="forgot-close-btn" type="button" aria-label="Fechar" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">lock_reset</span>
+</div>
+<div>
+<h3 id="forgot-modal-title" class="font-headline-sm text-headline-sm text-on-surface font-bold">Recuperar senha</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receba um código temporário de 6 dígitos para redefinir sua senha.</p>
+</div>
+</div>
+<div id="forgot-feedback" class="hidden rounded-xl p-3 font-body-sm text-body-sm"></div>
+<form id="forgot-step-email" class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="forgot-email">E-mail da conta</label>
+<input id="forgot-email" type="email" required placeholder="email@exemplo.com" class="w-full px-4 py-3 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0d631b]" />
+</div>
+<button type="submit" class="w-full py-3 px-6 rounded-full bg-primary text-on-primary font-title-md text-title-md font-bold hover:bg-primary-container transition-all cursor-pointer">
+Enviar código de recuperação
+</button>
+</form>
+<form id="forgot-step-reset" class="hidden flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="forgot-code">Código de 6 dígitos</label>
+<input id="forgot-code" type="text" inputmode="numeric" maxlength="6" required placeholder="000000" class="w-full px-4 py-3 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md tracking-widest focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0d631b]" />
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="forgot-new-password">Nova senha (mín. 8 caracteres)</label>
+<input id="forgot-new-password" type="password" minlength="8" required placeholder="••••••••" class="w-full px-4 py-3 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0d631b]" />
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="forgot-confirm-password">Confirmar nova senha</label>
+<input id="forgot-confirm-password" type="password" minlength="8" required placeholder="••••••••" class="w-full px-4 py-3 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#0d631b]" />
+</div>
+<button type="submit" class="w-full py-3 px-6 rounded-full bg-primary text-on-primary font-title-md text-title-md font-bold hover:bg-primary-container transition-all cursor-pointer">
+Redefinir senha
+</button>
+<button id="forgot-resend-btn" type="button" class="text-center font-label-md text-label-md text-primary font-semibold hover:underline cursor-pointer">
+Solicitar novo código
+</button>
+</form>
 </div>
 </div>
 <script>
