@@ -155,21 +155,12 @@ function RequireAuth({ children }) {
 }
 
 function ReactPage({ page }) {
-  const [content, setContent] = useState('');
+  const [pageState, setPageState] = useState({ html: '', bodyClass: '', scripts: [] });
   const navigate = useNavigate();
 
   useEffect(() => {
     let active = true;
-
-    const executarInline = (scripts) => {
-      scripts.forEach((script) => {
-        if (!script.textContent.trim()) return;
-        const executavel = document.createElement('script');
-        executavel.textContent = script.textContent;
-        document.body.appendChild(executavel);
-        executavel.remove();
-      });
-    };
+    window.io = io;
 
     fetch(`/${page}`)
       .then((response) => {
@@ -181,53 +172,54 @@ function ReactPage({ page }) {
         const parsed = new DOMParser().parseFromString(html, 'text/html');
         document.title = parsed.title || 'EcoLoop';
 
-        parsed.head.querySelectorAll('link, style').forEach((elemento) => {
-          const novo = elemento.cloneNode(true);
-          const chave = novo.getAttribute('href') || novo.textContent;
-          if (!chave || !document.head.querySelector(`[data-react-page="${CSS.escape(chave)}"]`)) {
-            novo.setAttribute('data-react-page', chave);
-            document.head.appendChild(novo);
-          }
-        });
-
-        parsed.head.querySelectorAll('script[src*="tailwindcss"]').forEach((script) => {
-          if (!document.querySelector('script[data-react-tailwind]')) {
-            const tailwind = document.createElement('script');
-            tailwind.src = script.src;
-            tailwind.setAttribute('data-react-tailwind', 'true');
-            document.head.appendChild(tailwind);
-          }
-        });
-
-        const tailwindConfig = parsed.head.querySelector('script#tailwind-config');
-        if (tailwindConfig && !document.querySelector('script#tailwind-config')) {
-          const config = document.createElement('script');
-          config.id = 'tailwind-config';
-          config.textContent = tailwindConfig.textContent;
-          document.head.appendChild(config);
-        }
+        const bodyClass = parsed.body.className || '';
+        document.body.className = bodyClass;
 
         const scriptsInline = Array.from(parsed.body.querySelectorAll('script:not([src])'))
-          .map((script) => script.cloneNode(true));
+          .map((script) => script.textContent)
+          .filter((text) => text && text.trim());
         parsed.body.querySelectorAll('script').forEach((script) => script.remove());
 
-        setContent(parsed.body.innerHTML);
-        window.requestAnimationFrame(() => {
-          executarInline(scriptsInline);
-          document.querySelectorAll('script[data-react-script="true"]').forEach((script) => script.remove());
-          const script = document.createElement('script');
-          script.src = '/script.js?v=react20261211';
-          script.setAttribute('data-react-script', 'true');
-          script.onload = () => document.dispatchEvent(new Event('DOMContentLoaded'));
-          document.body.appendChild(script);
-        });
+        setPageState({ html: parsed.body.innerHTML, bodyClass, scripts: scriptsInline });
       })
-      .catch(() => setContent('<main style="padding:48px;text-align:center"><h1>Página indisponível</h1></main>'));
+      .catch(() => {
+        if (!active) return;
+        setPageState({
+          html: '<main style="padding:48px;text-align:center"><h1>Página indisponível</h1></main>',
+          bodyClass: '',
+          scripts: []
+        });
+      });
 
     return () => {
       active = false;
     };
   }, [page]);
+
+  useEffect(() => {
+    if (!pageState.html) return;
+
+    const executaveis = [];
+    pageState.scripts.forEach((code) => {
+      const executavel = document.createElement('script');
+      const precisaEscopo = /(?:^|\n)\s*(?:const|let)\s+/.test(code)
+        && !/\bfunction\s+(?:updatePasswordStrength|switchMainTab)\b/.test(code);
+      executavel.textContent = precisaEscopo ? `(function(){${code}\n})();` : code;
+      document.body.appendChild(executavel);
+      executaveis.push(executavel);
+    });
+
+    document.querySelectorAll('script[data-react-script="true"]').forEach((script) => script.remove());
+    const script = document.createElement('script');
+    script.src = '/script.js?v=react20261211';
+    script.setAttribute('data-react-script', 'true');
+    script.onload = () => document.dispatchEvent(new Event('DOMContentLoaded'));
+    document.body.appendChild(script);
+
+    return () => {
+      executaveis.forEach((el) => el.remove());
+    };
+  }, [pageState]);
 
   useEffect(() => {
     const interceptarNavegacao = (evento) => {
@@ -252,9 +244,9 @@ function ReactPage({ page }) {
     const container = document.getElementById('legacy-page');
     container?.addEventListener('click', interceptarNavegacao);
     return () => container?.removeEventListener('click', interceptarNavegacao);
-  }, [content, navigate]);
+  }, [pageState.html, navigate]);
 
-  return <div id="legacy-page" dangerouslySetInnerHTML={{ __html: content }} />;
+  return <div id="legacy-page" className={pageState.bodyClass} dangerouslySetInnerHTML={{ __html: pageState.html }} />;
 }
 
 function Dashboard() {
