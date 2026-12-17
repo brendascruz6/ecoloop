@@ -1,13 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false,
-  "installCommand": "npm --prefix \"EcoLoop (1)/EcoLoop/EcoLoop/ecoLar (2)/ecoLar/frontend\" install",
-  "buildCommand": "npm --prefix \"EcoLoop (1)/EcoLoop/EcoLoop/ecoLar (2)/ecoLar/frontend\" run build",
-  "outputDirectory": "EcoLoop (1)/EcoLoop/EcoLoop/ecoLar (2)/ecoLar/frontend/dist",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

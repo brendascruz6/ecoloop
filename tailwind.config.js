@@ -1,0 +1,108 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: [
+    './index.html',
+    './src/**/*.{js,jsx,html}',
+    './public/**/*.html'
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'surface-container': '#edefe9',
+        'on-primary-container': '#cbffc2',
+        'on-secondary-fixed': '#2e150b',
+        'tertiary-fixed-dim': '#ffb95f',
+        'outline-variant': '#bfcaba',
+        'surface-container-highest': '#e1e3dd',
+        'secondary-container': '#fdcdbc',
+        'surface-variant': '#e1e3dd',
+        'on-secondary-fixed-variant': '#603f33',
+        error: '#ba1a1a',
+        'surface-container-high': '#e7e9e3',
+        'on-tertiary-container': '#ffeedf',
+        'inverse-primary': '#88d982',
+        'surface-bright': '#f8faf4',
+        outline: '#707a6c',
+        'on-tertiary': '#ffffff',
+        secondary: '#7a5649',
+        'secondary-fixed-dim': '#ebbcac',
+        background: '#f8faf4',
+        surface: '#f8faf4',
+        'on-secondary-container': '#795548',
+        primary: '#0d631b',
+        'on-primary-fixed-variant': '#005312',
+        'on-tertiary-fixed': '#2a1700',
+        'on-error': '#ffffff',
+        'on-background': '#191c19',
+        'on-primary': '#ffffff',
+        'primary-fixed': '#a3f69c',
+        'primary-container': '#2e7d32',
+        tertiary: '#794b00',
+        'surface-container-lowest': '#ffffff',
+        'surface-dim': '#d8dbd5',
+        'inverse-on-surface': '#eff1eb',
+        'on-surface': '#191c19',
+        'tertiary-container': '#9a6100',
+        'on-surface-variant': '#40493d',
+        'secondary-fixed': '#ffdbcf',
+        'on-primary-fixed': '#002204',
+        'on-error-container': '#93000a',
+        'inverse-surface': '#2e312d',
+        'error-container': '#ffdad6',
+        'on-secondary': '#ffffff',
+        'surface-container-low': '#f2f4ee',
+        'tertiary-fixed': '#ffddb8',
+        'surface-tint': '#1b6d24',
+        'on-tertiary-fixed-variant': '#653e00',
+        'primary-fixed-dim': '#88d982'
+      },
+      borderRadius: {
+        DEFAULT: '0.25rem',
+        lg: '0.5rem',
+        xl: '0.75rem',
+        full: '9999px'
+      },
+      spacing: {
+        'space-md': '1rem',
+        'space-xs': '0.25rem',
+        'space-xl': '2rem',
+        'space-lg': '1.5rem',
+        gutter: '1rem',
+        'gutter-sm': '0.75rem',
+        'space-sm': '0.5rem',
+        'margin-tablet': '1.5rem',
+        margin: '1rem'
+      },
+      fontFamily: {
+        'body-md': ['Plus Jakarta Sans', 'sans-serif'],
+        'label-sm': ['Plus Jakarta Sans', 'sans-serif'],
+        'label-md': ['Plus Jakarta Sans', 'sans-serif'],
+        'headline-md': ['Plus Jakarta Sans', 'sans-serif'],
+        'headline-sm': ['Plus Jakarta Sans', 'sans-serif'],
+        'display-mobile': ['Plus Jakarta Sans', 'sans-serif'],
+        'body-lg': ['Plus Jakarta Sans', 'sans-serif'],
+        'title-md': ['Plus Jakarta Sans', 'sans-serif'],
+        'label-lg': ['Plus Jakarta Sans', 'sans-serif'],
+        'body-sm': ['Plus Jakarta Sans', 'sans-serif'],
+        'headline-lg': ['Plus Jakarta Sans', 'sans-serif'],
+        'display-lg': ['Plus Jakarta Sans', 'sans-serif']
+      },
+      fontSize: {
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '12px', letterSpacing: '0.04em', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'display-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '800' }]
+      }
+    }
+  },
+  plugins: []
+};

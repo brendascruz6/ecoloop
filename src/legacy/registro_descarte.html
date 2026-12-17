@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>EcoLoop - Plataforma de Reciclagem Gamificada</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container": "#edefe9",
+          "on-primary-container": "#cbffc2",
+          "on-secondary-fixed": "#2e150b",
+          "tertiary-fixed-dim": "#ffb95f",
+          "outline-variant": "#bfcaba",
+          "surface-container-highest": "#e1e3dd",
+          "secondary-container": "#fdcdbc",
+          "surface-variant": "#e1e3dd",
+          "on-secondary-fixed-variant": "#603f33",
+          "error": "#ba1a1a",
+          "surface-container-high": "#e7e9e3",
+          "on-tertiary-container": "#ffeedf",
+          "inverse-primary": "#88d982",
+          "surface-bright": "#f8faf4",
+          "outline": "#707a6c",
+          "on-tertiary": "#ffffff",
+          "secondary": "#7a5649",
+          "secondary-fixed-dim": "#ebbcac",
+          "background": "#f8faf4",
+          "surface": "#f8faf4",
+          "on-secondary-container": "#795548",
+          "primary": "#0d631b",
+          "on-primary-fixed-variant": "#005312",
+          "on-tertiary-fixed": "#2a1700",
+          "on-error": "#ffffff",
+          "on-background": "#191c19",
+          "on-primary": "#ffffff",
+          "primary-fixed": "#a3f69c",
+          "primary-container": "#2e7d32",
+          "tertiary": "#794b00",
+          "surface-container-lowest": "#ffffff",
+          "surface-dim": "#d8dbd5",
+          "inverse-on-surface": "#eff1eb",
+          "on-surface": "#191c19",
+          "tertiary-container": "#9a6100",
+          "on-surface-variant": "#40493d",
+          "secondary-fixed": "#ffdbcf",
+          "on-primary-fixed": "#002204",
+          "on-error-container": "#93000a",
+          "inverse-surface": "#2e312d",
+          "error-container": "#ffdad6",
+          "on-secondary": "#ffffff",
+          "surface-container-low": "#f2f4ee",
+          "tertiary-fixed": "#ffddb8",
+          "surface-tint": "#1b6d24",
+          "on-tertiary-fixed-variant": "#653e00",
+          "primary-fixed-dim": "#88d982"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2rem",
+          "space-lg": "1.5rem",
+          "gutter": "1rem",
+          "gutter-sm": "0.75rem",
+          "space-sm": "0.5rem",
+          "margin-tablet": "1.5rem",
+          "margin": "1rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "display-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "title-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "12px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "display-mobile": [
+            "32px",
+            {
+              "lineHeight": "38px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "title-md": [
+            "16px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "34px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-lg": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin-tablet lg:px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm group" data-path="dashboard-de-impacto" href="dashboard.html"><div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-[0_4px_14px_-2px_rgba(46,125,50,0.2)]"><span class="material-symbols-outlined text-[24px]">eco</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-primary font-bold leading-none">EcoLoop</span><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase mt-1">Reciclagem Social</span></div></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-title-md text-title-md"><a class="px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all" data-path="dashboard-de-impacto" href="dashboard.html">Dashboard</a><a class="px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all" data-path="mapa-de-ecopontos" href="mapa_ecopontos.html">Mapa de Ecopontos</a><a aria-current="page" class="px-space-md py-space-sm rounded-full transition-all bg-surface-container-high text-primary font-title-md text-title-md" data-path="registro-de-descarte" href="registro_descarte.html">Registrar Descarte</a><a class="px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all" data-path="gamificacao-e-competicao" href="gamifica.html">Gamificação &amp; Ranking</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full"><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container"><span class="material-symbols-outlined text-[16px] text-tertiary-container">local_fire_department</span><span class="font-label-md text-label-md font-bold">7 dias 🔥</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed"><span class="material-symbols-outlined text-[16px] text-tertiary">military_tech</span><span class="font-label-md text-label-md font-bold">1.840 XP</span></div></div><a class="flex items-center gap-space-sm pl-space-xs pr-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container-high transition-colors group" data-path="configuracoes-de-perfil" href="configuracoes_perfil.html"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>  <div class="hidden sm:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight group-hover:text-primary transition-colors" data-user-menu-name>Ana Carolina</span><span class="font-label-sm text-label-sm text-outline">Nível 14 • Guardiã</span></div><span class="material-symbols-outlined text-outline text-[18px]">expand_more</span></a></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-280px)]"><div class="flex flex-col w-full">
+<div class="w-full px-margin-tablet lg:px-space-xl py-space-lg flex flex-col gap-space-lg">
+<!-- Top Bar / Mission Header -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-lg relative overflow-hidden shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-primary-fixed/30 blur-2xl pointer-events-none"></div>
+<div class="flex flex-col gap-space-xs z-10 max-w-2xl">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">bolt</span> MULTIPLICADOR ATIVO: 1.5x HOJE
+          </span>
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Módulo Operacional #04</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">Registro de Descarte</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Transforme hábitos em pontos e impacto real. Cada fração de quilo desviada dos aterros vira reforço comunitário e XP para o clã.</p>
+</div>
+<div class="flex items-center gap-space-sm z-10 w-full sm:w-auto">
+<button class="flex items-center justify-center gap-space-sm px-space-lg py-space-sm rounded-full bg-surface-container-lowest text-primary font-title-md text-title-md shadow-sm hover:shadow-md transition-all active:scale-95 group" id="btn-camera">
+<span class="material-symbols-outlined text-[20px] text-tertiary-container group-hover:rotate-12 transition-transform">videocam</span>
+<span>Abrir câmera</span>
+</button>
+<span aria-live="polite" class="font-label-sm text-label-sm text-outline" id="mqtt-status">Conectando à balança...</span>
+</div>
+</section>
+<!-- Two-Column Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Input Form (7 cols) -->
+<section class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">scale</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Novo Lançamento</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Insira o volume separado para creditar a pontuação</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-semibold">Passo 1 de 1</span>
+</div>
+<form class="flex flex-col gap-space-lg" id="drop-form" onsubmit="event.preventDefault();">
+<!-- Integrante Selector -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold flex items-center justify-between" for="member-select">
+<span>Quem está descartando?</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Clã Família Silva (4 Membros)</span>
+</label>
+<div class="relative">
+<select class="w-full h-12 pl-space-md pr-10 rounded-xl bg-surface-container-low text-on-surface font-title-md text-title-md appearance-none outline-none focus:bg-surface-container-lowest shadow-sm transition-all cursor-pointer" id="member-select">
+<option selected="" value="Ana" data-current-member>Ana Carolina (Guardiã Nível 14)</option>
+<option value="Lucas">Lucas Silva (Recruta Nível 6)</option>
+<option value="Pedro">Pedro Henrique (Explorador Nível 9)</option>
+<option value="Vovó Rita">Vovó Rita (Mestre Compostagem Nível 21)</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-md top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Material Selection & Visual Multiplier Chips -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="material-select">
+                  Material a descartar
+                </label>
+<span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span> Campanha Bônus Ativa
+                </span>
+</div>
+<div class="relative">
+<select class="w-full h-12 pl-space-md pr-10 rounded-xl bg-surface-container-low text-on-surface font-title-md text-title-md appearance-none outline-none focus:bg-surface-container-lowest shadow-sm transition-all cursor-pointer" id="material-select">
+<option data-co2="0.8" data-rate="20" data-mqtt-material="plastico" selected="" value="pet">Garrafa PET (20 pts/kg)</option>
+<option data-co2="0.4" data-rate="10" data-mqtt-material="papel" value="papelao">Papelão &amp; Kraft (10 pts/kg)</option>
+<option data-co2="1.9" data-rate="40" data-mqtt-material="metal" value="aluminio">Latinha Alumínio (40 pts/kg)</option>
+<option data-co2="0.3" data-rate="8" data-mqtt-material="vidro" value="vidro">Vidro Temperado &amp; Garrafas (8 pts/kg)</option>
+<option data-co2="0.6" data-rate="15" value="tetrapak">Embalagem Tetra Pak (15 pts/kg)</option>
+<option data-co2="3.2" data-rate="55" value="eletronico">Sucata Eletrônica Leve (55 pts/kg)</option>
+<option data-co2="0" data-rate="0" data-mqtt-material="organico" value="organico">Orgânico (taxa não configurada)</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-md top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+<!-- Fast Category Badges -->
+<div class="flex flex-wrap gap-space-xs mt-space-xs">
+<button class="mat-badge px-space-sm py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm transition-all" data-val="pet" type="button">Garrafa PET · 20 pts</button>
+<button class="mat-badge px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-val="aluminio" type="button">Alumínio · 40 pts 🔥</button>
+<button class="mat-badge px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-val="papelao" type="button">Papelão · 10 pts</button>
+<button class="mat-badge px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-val="eletronico" type="button">E-waste · 55 pts</button>
+</div>
+</div>
+<!-- Weight Input & Rapid Increment Grid -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant font-semibold" for="weight-input">
+                Peso aproximado (kg)
+              </label>
+<div class="flex items-center gap-space-sm">
+<div class="relative flex-1">
+<input class="w-full h-14 px-space-md rounded-xl bg-surface-container-low text-on-surface font-headline-md text-headline-md outline-none focus:bg-surface-container-lowest shadow-sm transition-all font-bold tracking-tight" id="weight-input" max="100" min="0.1" step="0.1" type="number" value="1.0"/>
+<span class="absolute right-space-md top-1/2 -translate-y-1/2 font-title-md text-title-md text-outline font-bold">KG</span>
+</div>
+<button class="h-14 w-14 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant flex items-center justify-center transition-colors" id="btn-reset-weight" title="Zerar peso" type="button">
+<span class="material-symbols-outlined text-[20px]">restart_alt</span>
+</button>
+</div>
+<!-- Quick Increment Pills -->
+<div class="grid grid-cols-5 gap-space-xs mt-space-xs">
+<button class="inc-btn py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md font-semibold transition-all text-center" data-add="0.5" type="button">+0.5 kg</button>
+<button class="inc-btn py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md font-semibold transition-all text-center" data-add="1.0" type="button">+1 kg</button>
+<button class="inc-btn py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md font-semibold transition-all text-center" data-add="2.0" type="button">+2 kg</button>
+<button class="inc-btn py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md font-semibold transition-all text-center" data-add="5.0" type="button">+5 kg</button>
+<button class="inc-btn py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md font-semibold transition-all text-center" data-add="10.0" type="button">+10 kg</button>
+</div>
+</div>
+<!-- Live Estimation Banner (Dynamic Dopamine Surface) -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-surface-container to-surface-container-high p-space-md shadow-sm">
+<div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-primary-fixed/20 blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">military_tech</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Estimativa do Drop</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary flex items-center gap-space-xs">
+<span id="est-points">+20 pontos</span>
+<span class="text-outline text-body-sm">|</span>
+<span class="text-secondary font-headline-sm text-headline-sm" id="est-co2">-0.8 kg CO₂</span>
+</span>
+</div>
+</div>
+<div class="hidden sm:flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Meta Semanal</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">82% Concluída</span>
+</div>
+</div>
+</div>
+<!-- Big Primary CTA Button -->
+<button class="w-full h-14 rounded-full bg-primary-container text-on-primary font-headline-sm text-headline-sm font-bold shadow-md hover:bg-primary transition-all active:scale-[0.98] flex items-center justify-center gap-space-sm cursor-pointer" id="btn-submit" type="button">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+<span>Confirmar Descarte</span>
+</button>
+</form>
+</div>
+<!-- Micro Incentive Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center gap-space-md">
+<img class="w-16 h-16 rounded-xl object-cover shrink-0" data-alt="Close-up of clean crushed clear PET plastic bottles and recycled aluminum soda cans sorted into minimalist sage-green storage bins in a bright modern eco-friendly space, soft diffused sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2mak9h5yOPndg1EeW4CQh5jlN_rYM5szNmwCGYM5tj2N7ZMjAZzayZBT__fpfKgVdfJYgDThHzpOhM96npxed7cll-BxhYFalTEgmhPmwNUBY63P4GVaNjSpcCQHvxvLepTKduhOEJGDD4S4x49j6ZKfwdpfZ2JPAlL4-zeLOuxkKTD5su6BUdCHpzTb9f6xNRnZkgkgMG4Wctg6b1Cm9uu3KHw1y2XIiExojXiXBUSLc3B4b3bo"/>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-bold">Dica de Triagem Rápida</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lave e seque os recipientes de PET antes do descarte. Materiais limpos garantem aprovação imediata no ecoponto parceiro.</p>
+</div>
+</div>
+</section>
+<!-- Right Column: Audit & History (5 cols) -->
+<section class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Summary Cards Grid -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider">Descartes / Mês</span>
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</div>
+<span class="font-display-mobile text-display-mobile font-bold text-on-surface leading-none" id="stat-total-drops">28</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +6 vs. mês anterior
+            </span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-wider">Pontos Verificados</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">stars</span>
+</div>
+<span class="font-display-mobile text-display-mobile font-bold text-on-surface leading-none" id="stat-verified-points">1.420</span>
+<span class="font-label-sm text-label-sm text-tertiary-container font-semibold">
+              98.2% taxa de pureza
+            </span>
+</div>
+</div>
+<!-- Weekly Impact Bar Visualization -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-bold">Progresso Semanal do Clã</span>
+<span class="font-label-md text-label-md text-primary font-bold">34.5 / 40 kg</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="h-full bg-primary-container rounded-full transition-all duration-700" style="width: 86%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Faltam apenas 5.5 kg para o baú comunitário!</span>
+<span class="text-secondary font-bold">3 dias restantes</span>
+</div>
+</div>
+<!-- History Container -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-xs">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Histórico Recente</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Últimos 7 dias de atividade familiar</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Atualizado agora</span>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-low p-space-xs rounded-xl">
+<button class="hist-filter px-space-sm py-1 rounded-lg bg-surface-container-lowest font-label-sm text-label-sm font-bold text-primary shadow-sm transition-all" data-filter="todos" type="button">Todos</button>
+<button class="hist-filter px-space-sm py-1 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all" data-filter="Ana" type="button">Ana</button>
+<button class="hist-filter px-space-sm py-1 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all" data-filter="Lucas" type="button">Lucas</button>
+<button class="hist-filter px-space-sm py-1 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all" data-filter="Pedro" type="button">Pedro</button>
+<button class="hist-filter px-space-sm py-1 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant hover:text-on-surface transition-all" data-filter="Vovó Rita" type="button">Vovó Rita</button>
+</div>
+<!-- History Feed List -->
+<div class="flex flex-col gap-space-xs" id="history-container">
+<!-- Item 1 -->
+<div class="hist-card flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group" data-member="Pedro">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Papel de escritório · 1.5 kg</span>
+<span class="font-body-sm text-body-sm text-outline">Pedro · 16/10/2026</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-primary bg-primary-fixed/40 px-space-sm py-0.5 rounded-full">+15 PTS</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="hist-card flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group" data-member="Lucas">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary-container group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Lata de alumínio · 0.5 kg</span>
+<span class="font-body-sm text-body-sm text-outline">Lucas · 15/10/2026</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-primary bg-primary-fixed/40 px-space-sm py-0.5 rounded-full">+20 PTS</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="hist-card flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group" data-member="Vovó Rita">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">local_drink</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Embalagem plástica · 1 kg</span>
+<span class="font-body-sm text-body-sm text-outline">Vovó Rita · 14/10/2026</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-primary bg-primary-fixed/40 px-space-sm py-0.5 rounded-full">+15 PTS</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="hist-card flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors group" data-member="Ana">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">package_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Papelão · 2 kg</span>
+<span class="font-body-sm text-body-sm text-outline">Ana · 12/10/2026</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md font-bold text-primary bg-primary-fixed/40 px-space-sm py-0.5 rounded-full">+20 PTS</span>
+</div>
+</div>
+</div>
+<!-- Empty fallback (hidden by default) -->
+<div class="hidden py-space-lg flex flex-col items-center justify-center gap-space-xs text-center text-outline" id="filter-empty-state">
+<span class="material-symbols-outlined text-[32px]">filter_list_off</span>
+<span class="font-label-md text-label-md">Nenhum descarte registrado para este filtro.</span>
+</div>
+</div>
+<!-- Social Proof Banner with Photo -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="A portrait of an energetic young female eco-volunteer smiling warmly at an urban neighborhood recycling collection center, warm earthy afternoon lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDnPQ4d-eHUOwW62utMNA2vNFrTohQm7h3gnHQWhsZCtOejmUwEGtq3wZhz-g8GI8aKse6TGdfzIwrVMXhWxq38qqXG-CQSTmCogkpveFob1sLLVROZ5chlbByKSfZO1CiajAnZlDZou7aJ4ISzknymWQYz54-22Cho0kEsStkpphFRHn2dxmPbj56HTrc5iUQBEGnQ6a0HDAlzL_Eeis4hGOiiu6K30oCvxjyhvwu5HfpJZlqRFc"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Ecoponto Jardins Conectado</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Seus drops acumulam bônus na cooperativa parceira local.</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">verified_user</span>
+</div>
+</section>
+</div>
+</div>
+<!-- Notification Toast Modal Container -->
+<div class="fixed bottom-6 right-6 max-w-sm w-full bg-surface-container-lowest p-space-md rounded-2xl shadow-xl border-none transition-all duration-300 translate-y-24 opacity-0 pointer-events-none z-50 flex items-start gap-space-sm" id="success-toast">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+<div class="flex flex-col flex-1">
+<span class="font-title-md text-title-md text-on-surface font-bold">Descarte Registrado com Sucesso!</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="toast-message">Pontos adicionados à pontuação do grupo.</span>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors" id="toast-close">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="hidden fixed inset-0 z-[60] bg-black/70 p-space-md items-center justify-center" id="camera-dialog" role="dialog" aria-modal="true" aria-labelledby="camera-title">
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-2xl p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold" id="camera-title">Detecção pela câmera</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aponte a câmera para o objeto no site de detecção. O objeto identificado aparecerá aqui.</p>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors" id="btn-camera-close" type="button" aria-label="Fechar câmera">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="rounded-xl bg-surface-container-low p-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase">Último objeto detectado</span>
+<p class="font-headline-sm text-headline-sm font-bold text-primary mt-1" id="detected-object">Aguardando detecção...</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="detected-object-time">A detecção chega pelo tópico MQTT visao_do_lixo.</p>
+</div>
+<div class="flex flex-wrap items-center justify-end gap-space-sm">
+<a class="px-space-lg py-space-sm rounded-full bg-primary-container text-on-primary font-title-md text-title-md" href="/visao-do-lixo.html" target="_blank" rel="noopener noreferrer">
+<span class="material-symbols-outlined align-middle">open_in_new</span> Abrir câmera de detecção
+</a>
+</div>
+</div>
+</div>
+<script>
+(function initRecyclingModule() {
+      const weightInput = document.getElementById('weight-input');
+      const materialSelect = document.getElementById('material-select');
+      const memberSelect = document.getElementById('member-select');
+      const estPoints = document.getElementById('est-points');
+      const estCo2 = document.getElementById('est-co2');
+      const incButtons = document.querySelectorAll('.inc-btn');
+      const badgeButtons = document.querySelectorAll('.mat-badge');
+      const filterButtons = document.querySelectorAll('.hist-filter');
+      const histCards = document.querySelectorAll('.hist-card');
+      const emptyState = document.getElementById('filter-empty-state');
+      const btnReset = document.getElementById('btn-reset-weight');
+      const btnSubmit = document.getElementById('btn-submit');
+      const toast = document.getElementById('success-toast');
+      const toastMessage = document.getElementById('toast-message');
+      const toastClose = document.getElementById('toast-close');
+      const statDrops = document.getElementById('stat-total-drops');
+      const statPoints = document.getElementById('stat-verified-points');
+      const historyContainer = document.getElementById('history-container');
+      const btnCamera = document.getElementById('btn-camera');
+      const mqttStatus = document.getElementById('mqtt-status');
+      const cameraDialog = document.getElementById('camera-dialog');
+      const detectedObject = document.getElementById('detected-object');
+      const detectedObjectTime = document.getElementById('detected-object-time');
+      const btnCameraClose = document.getElementById('btn-camera-close');
+
+      let currentTotalDrops = 28;
+      let currentVerifiedPoints = 1420;
+      let ultimoPesoRecebidoESP32 = null; // Guarda a última leitura em kg vinda do ESP32
+
+      function updateEstimates() {
+        const weight = parseFloat(weightInput.value) || 0;
+        const selectedOption = materialSelect.options[materialSelect.selectedIndex];
+        const rate = parseFloat(selectedOption.getAttribute('data-rate')) || 20;
+        const co2Factor = parseFloat(selectedOption.getAttribute('data-co2')) || 0.8;
+
+        const calculatedPts = Math.round(weight * rate);
+        const calculatedCo2 = (weight * co2Factor).toFixed(1);
+
+        estPoints.textContent = '+' + calculatedPts + ' pontos';
+        estCo2.textContent = '-' + calculatedCo2 + ' kg CO₂';
+      }
+
+      // Quick Weight Increment Handlers
+      incButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const addVal = parseFloat(btn.getAttribute('data-add')) || 0;
+          const current = parseFloat(weightInput.value) || 0;
+          weightInput.value = (current + addVal).toFixed(1);
+          updateEstimates();
+        });
+      });
+
+      // Quick Reset
+      btnReset.addEventListener('click', () => {
+        weightInput.value = '0.5';
+        updateEstimates();
+      });
+
+      // Weight Input Manual Change
+      weightInput.addEventListener('input', () => {
+        if (parseFloat(weightInput.value) < 0) weightInput.value = '0';
+        updateEstimates();
+      });
+
+      // Material Dropdown Change
+      materialSelect.addEventListener('change', () => {
+        const currentVal = materialSelect.value;
+        badgeButtons.forEach(b => {
+          if (b.getAttribute('data-val') === currentVal) {
+            b.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            b.classList.add('bg-primary-container', 'text-on-primary');
+          } else {
+            b.classList.remove('bg-primary-container', 'text-on-primary');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          }
+        });
+        updateEstimates();
+      });
+
+      // Material Quick Badges
+      badgeButtons.forEach(badge => {
+        badge.addEventListener('click', () => {
+          const targetVal = badge.getAttribute('data-val');
+          materialSelect.value = targetVal;
+          badgeButtons.forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          });
+          badge.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          badge.classList.add('bg-primary-container', 'text-on-primary');
+          updateEstimates();
+        });
+      });
+
+      // Member History Filter
+      filterButtons.forEach(filterBtn => {
+        filterBtn.addEventListener('click', () => {
+          const filterValue = filterBtn.getAttribute('data-filter');
+          
+          filterButtons.forEach(fb => {
+            fb.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
+            fb.classList.add('text-on-surface-variant', 'font-semibold');
+          });
+          filterBtn.classList.remove('text-on-surface-variant', 'font-semibold');
+          filterBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
+
+          let visibleCount = 0;
+          const currentCards = historyContainer.querySelectorAll('.hist-card');
+          currentCards.forEach(card => {
+            const cardMember = card.getAttribute('data-member');
+            if (filterValue === 'todos' || cardMember === filterValue) {
+              card.style.display = 'flex';
+              visibleCount++;
+            } else {
+              card.style.display = 'none';
+            }
+          });
+
+          if (visibleCount === 0) {
+            emptyState.classList.remove('hidden');
+          } else {
+            emptyState.classList.add('hidden');
+          }
+        });
+      });
+
+      // Show Toast Notification
+      function showToast(member, materialLabel, pts) {
+        toastMessage.textContent = member + ' registrou ' + materialLabel + ' (+' + pts + ' PTS creditados).';
+        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+          hideToast();
+        }, 4500);
+      }
+
+      function hideToast() {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }
+
+      toastClose.addEventListener('click', hideToast);
+
+      // Submit Form Flow
+      btnSubmit.addEventListener('click', () => {
+        const member = memberSelect.value;
+        const weight = parseFloat(weightInput.value) || 0;
+        if (weight <= 0) {
+          alert('Por favor, informe um peso válido acima de 0 kg.');
+          return;
+        }
+
+        const selectedOption = materialSelect.options[materialSelect.selectedIndex];
+        const materialName = selectedOption.text.split('(')[0].trim();
+        const rate = parseFloat(selectedOption.getAttribute('data-rate')) || 20;
+        const earnedPts = Math.round(weight * rate);
+
+        // Update Stats
+        currentTotalDrops += 1;
+        currentVerifiedPoints += earnedPts;
+        statDrops.textContent = currentTotalDrops;
+        statPoints.textContent = currentVerifiedPoints.toLocaleString('pt-BR');
+
+        // Prepend to History Table
+        const newCard = document.createElement('div');
+        newCard.setAttribute('data-member', member);
+        newCard.className = 'hist-card flex items-center justify-between p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors group animate-fadeIn';
+        
+        const now = new Date();
+        const formattedDate = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + now.getFullYear();
+
+        newCard.innerHTML = `
+          <div class="flex items-center gap-space-sm">
+            <div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]">recycling</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label-lg text-label-lg text-on-surface font-bold">${materialName} · ${weight} kg</span>
+              <span class="font-body-sm text-body-sm text-primary font-semibold">${member} · Hoje (${formattedDate})</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-space-xs">
+            <span class="font-title-md text-title-md font-bold text-primary bg-primary-fixed/40 px-space-sm py-0.5 rounded-full">+${earnedPts} PTS</span>
+          </div>
+        `;
+
+        historyContainer.insertBefore(newCard, historyContainer.firstChild);
+
+        // Trigger Toast & Reset Weight
+        showToast(member, materialName, earnedPts);
+        weightInput.value = '1.0';
+        updateEstimates();
+      });
+
+      function closeCameraDialog() {
+        cameraDialog.classList.add('hidden');
+        cameraDialog.classList.remove('flex');
+      }
+
+      btnCamera.addEventListener('click', () => {
+        cameraDialog.classList.remove('hidden');
+        cameraDialog.classList.add('flex');
+      });
+
+      btnCameraClose.addEventListener('click', closeCameraDialog);
+      cameraDialog.addEventListener('click', event => {
+        if (event.target === cameraDialog) closeCameraDialog();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !cameraDialog.classList.contains('hidden')) {
+          closeCameraDialog();
+        }
+      });
+
+      // Modo 100% frontend (sem backend MQTT/Socket.IO).
+      if (mqttStatus) {
+        mqttStatus.textContent = 'Modo local ativo (registro manual)';
+      }
+})();
+</script>
+<script src="script.js?v=20261211c"></script>
+</body>
+</html>
